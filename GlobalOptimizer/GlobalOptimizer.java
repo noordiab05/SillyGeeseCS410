@@ -43,36 +43,88 @@ public class GlobalOptimizer {
 
     static void GlobalOptimizer(){
 
-        
-
+        String [] exit_to_remove = new String [10];
+        int exit_index = 0;
+        String prev_operation = "";
         for(var line: lines)
         {
             String[] pieces = line.substring(1, line.length() - 1).split(",");
             String operation = pieces[0];
 
-            String place4 = "";
+            String exit_name = "";
 
-            if(!operation.equals("LBL") || !operation.equals("JMP"))
+              
+            if(prev_operation.equals("JMP") && operation.equals("JMP"))
             {
-                optimized_atoms.add(line);
+                //get the exit name: ex --> exit1, exit2, etc...
+                exit_name = pieces[5];
+
+                //add it to the list of exits
+                exit_to_remove[exit_index] = exit_name;
+
+                //increment the exit index
+                exit_index++;
+
+                //don't add this JMP to the atoms!
+
+                
             }
-            else
+            else if(operation.equals("LBL"))
             {
-                place4 = pieces[5];
-                String revised_place4 = place4.substring(0, place4.length()-1);
+                boolean exit_name_found = false;
 
-                if(!revised_place4.equals("exit"))
+                //get the exit name in the LBL
+                String possible_exit_name = pieces [5];
+
+                //check if we must remove this exit name from the atoms
+                for(int i = 0; i<exit_index; i++)
+                {
+                    if(exit_to_remove[i].equals(possible_exit_name))
+                    {
+                        exit_name_found = true;
+                        break;
+                    }
+                }
+
+                //if the exit name isn't found, add it to the list
+                if(!exit_name_found)
                 {
                     optimized_atoms.add(line);
                 }
             }
+            else
+            {
+                //add all other atoms to the list as usual
+                optimized_atoms.add(line);
+            }
+
+            //set the prev operation to this operation
+
+
+            prev_operation = operation;
+            // if(!operation.equals("LBL") || !operation.equals("JMP"))
+            // {
+            //     optimized_atoms.add(line);
+            // }
+            // else
+            // {
+            //     place4 = pieces[5];
+            //     String revised_place4 = place4.substring(0, place4.length()-1);
+
+            //     if(!revised_place4.equals("exit"))
+            //     {
+            //         optimized_atoms.add(line);
+            //     }
+
+            //     optimized_atoms.add(line);
+            // }
         }
 
 
         //then write it in the file!!
         optimized_atoms.forEach((atom_line)->{
             try {
-                Files.writeString(outputFile, atom_line, StandardOpenOption.APPEND );
+                Files.writeString(outputFile, atom_line + "\n", StandardOpenOption.APPEND );
                 
             } catch (Exception e) {
                 System.out.println("Couldn't write to output files.");
