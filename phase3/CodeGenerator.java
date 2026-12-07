@@ -7,6 +7,8 @@ import java.nio.file.StandardOpenOption;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+import LocalOptimizer.LocalOptimizer;
+
 
 
 public class CodeGenerator {
@@ -29,6 +31,9 @@ public class CodeGenerator {
     static final int DATA_SEGMENT_START = 0b110010000;
     static int dataSegmentpc = DATA_SEGMENT_START;
 
+    // For local optimizer
+    static boolean optimizeEnabled = false;
+
     public static void main(String[] args) {
         if (args.length >= 1)
 		    inputFile = Path.of(args[0]);
@@ -36,6 +41,17 @@ public class CodeGenerator {
 		    outputBinaryFile = Path.of(args[1]);
         if (args.length >= 3)
 		    outputHumanLegibleFile = Path.of(args[2]);
+        if (args.length >= 4) {
+            if (args[3].equals("--optimizer")) 
+            {
+                optimizeEnabled = true;
+            } else if (args[3].equals("--no-optimize"))
+            {
+                optimizeEnabled = false;
+            }
+        }
+            
+
 
         try {
             lines = Files.readAllLines(inputFile);
@@ -160,6 +176,11 @@ public class CodeGenerator {
         String haltInstruction = "f0000000";
         codeSegment.put(pc, haltInstruction );
         pc = pc+4;
+
+        if (optimizeEnabled) {
+            int optimizedLoads = LocalOptimizer.optimize(codeSegment, labels);
+            System.out.println("Optimized loads: " + optimizedLoads);
+        }
 
         //TreeMap<Integer, String> sortedCodeSegment = new TreeMap<>(codeSegment);
         // codeSegment.forEach((address, instruction)->{
