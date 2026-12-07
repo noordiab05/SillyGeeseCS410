@@ -30,6 +30,11 @@ public class CodeGenerator {
     static int dataSegmentpc = DATA_SEGMENT_START;
 
     public static void main(String[] args) {
+        if (args.length >= 1)
+		    inputFile = Path.of(args[0]);
+        if (args.length >= 2)
+		    outputBinaryFile = Path.of(args[1]);
+
         try {
             lines = Files.readAllLines(inputFile);
         }
@@ -129,7 +134,7 @@ public class CodeGenerator {
             if (codeSegment.get(instruction_addr).startsWith("jmp-redo")) {
                 String dest = codeSegment.get(instruction_addr).substring(8);
                 String label = labels.get(dest);
-                System.out.println("i_addr: " + instruction_addr + " -- jmp label: " + label);
+                // System.out.println("i_addr: " + instruction_addr + " -- jmp label: " + label);
 
                 // bal addr
                 String instruction = "6" + "000" + String.format("%4s", label).replace(' ','0');
@@ -141,7 +146,7 @@ public class CodeGenerator {
                 String almost_instruction = codeSegment.get(instruction_addr).substring(8);
                 String dest = almost_instruction.substring(4);
                 String label = labels.get(dest);
-                System.out.println("i_addr: " + instruction_addr + " -- tst label: " + label);
+                // System.out.println("i_addr: " + instruction_addr + " -- tst label: " + label);
                 // branch addr
                 String instruction = almost_instruction.substring(0, 4) + String.format("%4s", label).replace(' ','0');
                 codeSegment.put(instruction_addr, instruction);
@@ -155,9 +160,9 @@ public class CodeGenerator {
         pc = pc+4;
 
         //TreeMap<Integer, String> sortedCodeSegment = new TreeMap<>(codeSegment);
-        codeSegment.forEach((address, instruction)->{
-            System.out.println("The address " + address + " contains the instruction: " + instruction);
-        });
+        // codeSegment.forEach((address, instruction)->{
+        //     System.out.println("The address " + address + " contains the instruction: " + instruction);
+        // });
         //add the code segment in the file
         codeSegment.forEach((address, instruction)->{
             try {
@@ -780,7 +785,7 @@ public class CodeGenerator {
     {
         // save this instruction's address for later
         labels.put(dest, Integer.toHexString(pc));
-        System.out.println("lbl: " + dest + " -- pc: " + pc + " 0x" + (Integer.toHexString(pc)));
+        // System.out.println("lbl: " + dest + " -- pc: " + pc + " 0x" + (Integer.toHexString(pc)));
 
         // nop (all 0's)
         String instruction = "00000000";
@@ -795,7 +800,7 @@ public class CodeGenerator {
         String leftAddress = getAddress(left);
         String rightAddress = getAddress(right);
 
-        System.out.println(leftAddress + " " + rightAddress);
+        // System.out.println(leftAddress + " " + rightAddress);
 
         if(leftAddress==null || rightAddress == null)
         {

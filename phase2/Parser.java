@@ -27,6 +27,11 @@ public class Parser {
     static int nested = 0;
 
     public static void main(String[] args) {
+        if (args.length >= 1)
+		    inputFile = Path.of(args[0]);
+        if (args.length >= 2)
+		    outputFile = Path.of(args[1]);
+
         try {
             lines = Files.readAllLines(inputFile);
         }

@@ -3,15 +3,20 @@ package phase1;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.function.Function;
 
 public class Scanner {
     public static void main(String[] args) {
+		Path inputFile = args.length >= 1
+			? Path.of(args[0])
+			: Path.of("phase1", "DummyFile.txt");
 
-        Path inputFile = Path.of("phase1", "DummyFile.txt");
-        Path outputFile = Path.of("phase1", "Output.txt");
+		Path outputFile = args.length >= 2
+			? Path.of(args[1])
+			: Path.of("phase1", "Output.txt");
 
         String fileContent;
 
