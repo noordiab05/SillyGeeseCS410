@@ -17,6 +17,11 @@ public class GlobalOptimizer {
 
     static List<String> optimized_atoms = new ArrayList<>();
     public static void main(String[] args) {
+        if (args.length >= 1)
+		    inputFile = Path.of(args[0]);
+        if (args.length >= 2)
+		    outputFile = Path.of(args[1]);
+
         try {
             lines = Files.readAllLines(inputFile);
         }
