@@ -22,13 +22,13 @@ public class Backend {
         }
 
         if (localOpt) {
-            CodeGenerator.main(new String[]{in, Path.of(TEMP_DIR, "cg_out.bin").toString(),
-                                            Path.of(TEMP_DIR, "cg_human_out.txt").toString()});
-            // TODO: uncomment this when local optimizer is finished
-            // LocalOptimizer.main(new String[]{Path.of(TEMP_DIR, "cg_out.bin").toString(), out});
+            CodeGenerator.main(new String[]{in, out, Path.of(TEMP_DIR, "cg_human_out.txt").toString(),
+                                        "--optimizer"});
         }
         else {
-            CodeGenerator.main(new String[]{in, out, Path.of(TEMP_DIR, "cg_human_out.txt").toString()});
+            CodeGenerator.main(new String[]{in, out, Path.of(TEMP_DIR, "cg_human_out.txt").toString(),
+                                            "--no-optimized"
+            });
         }
     }
 }
