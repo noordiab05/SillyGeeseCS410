@@ -34,6 +34,8 @@ public class CodeGenerator {
 		    inputFile = Path.of(args[0]);
         if (args.length >= 2)
 		    outputBinaryFile = Path.of(args[1]);
+        if (args.length >= 3)
+		    outputHumanLegibleFile = Path.of(args[2]);
 
         try {
             lines = Files.readAllLines(inputFile);
