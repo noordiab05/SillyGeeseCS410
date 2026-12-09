@@ -45,7 +45,7 @@ public class LocalOptimizer {
                 continue;
             }
                 
-            if (prev.charAt(1) != store.charAt(1) || prev.charAt(0) == '0')
+            if (prev.charAt(1) != store.charAt(1) || load.charAt(1) != prev.charAt(2) || prev.charAt(0) == '0')
             {
                 continue;
             } 
